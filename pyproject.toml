@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scenecraft"
+version = "1.0.0"
+description = "Script breakdown manager with a Final Draft and PDF screenplay importer"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["PySide6>=6.5", "openpyxl>=3.1"]
+
+[project.optional-dependencies]
+pdf = ["PyMuPDF>=1.23"]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+scenecraft = "scenecraft.app:main"
+
+[tool.setuptools.packages.find]
+include = ["scenecraft*"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
